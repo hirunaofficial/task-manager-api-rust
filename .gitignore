@@ -1,0 +1,27 @@
+# Rust
+/target/
+
+# IDE
+.vscode/
+.idea/
+
+# Environment
+.env.local
+.env.production
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.bak
+*.tmp
+*~
