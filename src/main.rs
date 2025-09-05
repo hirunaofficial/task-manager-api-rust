@@ -1,3 +1,5 @@
+#![allow(unused_imports)]
+
 use axum::{
     extract::{Path, State},
     http::StatusCode,
