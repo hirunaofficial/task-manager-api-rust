@@ -3,6 +3,14 @@ name = "task-manager-api-rust"
 version = "0.1.0"
 edition = "2024"
 
+[lib]
+name = "task_manager_api_rust"
+path = "src/lib.rs"
+
+[[bin]]
+name = "task-manager-api-rust"
+path = "src/main.rs"
+
 [dependencies]
 axum = "0.7"
 tokio = { version = "1.0", features = ["full"] }

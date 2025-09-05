@@ -25,15 +25,44 @@ Modern task management API that stores data locally using SQLite. Built with Rus
 
 ```
 task-manager-api-rust/
-├── Cargo.toml              # Dependencies
+├── Cargo.toml              # Dependencies and project configuration
 ├── .env                    # Environment variables
-├── .gitignore             # Git ignore
+├── .env.example           # Example environment configuration
+├── .gitignore             # Git ignore rules
 ├── README.md              # Documentation
+├── Dockerfile             # Container configuration
 ├── tasks.db               # SQLite database (auto-created)
 │
-└── src/
-    └── main.rs            # Complete API implementation
+├── src/
+│   ├── lib.rs             # Library exports
+│   ├── main.rs            # Application entry point
+│   ├── database/          # Database operations
+│   │   ├── mod.rs         # Database module exports
+│   │   ├── connection.rs  # Database connection logic
+│   │   └── operations.rs  # Database CRUD operations
+│   ├── handlers/          # Request handlers
+│   │   ├── mod.rs         # Handler module exports
+│   │   ├── health.rs      # Health check endpoints
+│   │   └── tasks.rs       # Task-related endpoints
+│   ├── models/            # Data structures
+│   │   ├── mod.rs         # Model module exports
+│   │   └── task.rs        # Task models and DTOs
+│   └── routes/            # Route definitions
+│       └── mod.rs         # Route configuration
+│
+└── tests/
+    └── integration_tests.rs # Integration tests
 ```
+
+## Architecture
+
+The project follows a clean, modular architecture:
+
+- **Models**: Data structures and DTOs
+- **Database**: Connection management and operations
+- **Handlers**: Business logic for each endpoint
+- **Routes**: HTTP route definitions and middleware
+- **Tests**: Integration and unit tests
 
 ## API Endpoints
 
@@ -76,6 +105,30 @@ cd task-manager-api-rust
 cargo run
 
 # API available at http://localhost:3000
+```
+
+### Running Tests
+```bash
+# Run all tests
+cargo test
+
+# Run tests with output
+cargo test -- --nocapture
+
+# Run specific test
+cargo test test_task_creation
+```
+
+### Development
+```bash
+# Check code without building
+cargo check
+
+# Format code
+cargo fmt
+
+# Run linter
+cargo clippy
 ```
 
 ### API Testing
@@ -204,7 +257,6 @@ docker run -p 3000:3000 task-manager-api
 
 ## Future Enhancements
 
-Potential improvements for extended versions:
 - User authentication with JWT tokens
 - Task categories and tagging system
 - Due dates with notification system
@@ -212,7 +264,6 @@ Potential improvements for extended versions:
 - Advanced filtering and search
 - Rate limiting and API versioning
 - Comprehensive test suite
-- OpenAPI/Swagger documentation
 
 ## License
 
